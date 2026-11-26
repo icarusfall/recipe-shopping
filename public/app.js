@@ -63,12 +63,12 @@ function getProfiles() {
   try {
     const stored = JSON.parse(localStorage.getItem("profiles"));
     if (stored && stored.jerry) {
-      // One-time migration: give Paddy's existing profile the formal Jeeves voice
-      if (stored.paddy && !stored.paddy.tone && !localStorage.getItem("migratedPaddyJeeves")) {
+      // One-time migration: replace Paddy's existing narration style with the formal Jeeves voice
+      if (stored.paddy && !localStorage.getItem("migratedPaddyJeeves2")) {
         stored.paddy.tone = PADDY_JEEVES_TONE;
         localStorage.setItem("profiles", JSON.stringify(stored));
       }
-      localStorage.setItem("migratedPaddyJeeves", "1");
+      localStorage.setItem("migratedPaddyJeeves2", "1");
       return stored;
     }
   } catch {}
