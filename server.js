@@ -116,7 +116,7 @@ app.post("/api/generate-recipe", async (req, res) => {
       ? `Narration style: ${tone}.`
       : `Write in a fun, personalised narrative voice. Give them a fun title (like "${profileName} the Magnificent Meat Eater" or "${profileName} the Fearless Flavour Explorer").`;
 
-    personalisationText = `\nThis recipe is being made for ${profileName} ${profileEmoji || ""}. Address the method steps to ${profileName}. ${toneInstruction} ${siblings ? `Occasionally reference their siblings ${siblings} in a cheeky way (e.g. "keep this secret from..." or "they'll be jealous when they smell this").` : ""} Keep the actual cooking instructions accurate and clear despite the personalised narration.`;
+    personalisationText = `\nThis recipe is being made for ${profileName} ${profileEmoji || ""}. Address the method steps to ${profileName}. ${toneInstruction} ${siblings ? `Occasionally reference their siblings ${siblings}${tone ? ", in keeping with the narration style" : ` in a cheeky way (e.g. "keep this secret from..." or "they'll be jealous when they smell this")`}.` : ""} Keep the actual cooking instructions accurate and clear despite the personalised narration.`;
   }
 
   try {

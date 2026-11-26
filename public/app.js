@@ -31,6 +31,8 @@ function getSiblingNames(profileKey) {
 }
 
 // ===== Default Profiles =====
+const PADDY_JEEVES_TONE = "In the manner of an impeccably formal, unflappable English gentleman's gentleman (in the style of Jeeves addressing Bertie Wooster). Address Paddy as 'sir' throughout, never by a jokey nickname or fun title. Use courteous, understated, slightly elevated Edwardian phrasing (e.g. 'If I might suggest, sir...', 'I would venture to recommend...', 'Very good, sir.', 'I fancy you will find...'). Any wit should be dry and deferential; references to his siblings should be discreet rather than cheeky";
+
 const DEFAULT_PROFILES = {
   jerry: {
     name: "Jerry",
@@ -44,6 +46,7 @@ const DEFAULT_PROFILES = {
     emoji: "\u{1F354}",
     colour: "#4ECDC4",
     basePrefs: "Cautious eater, prefers familiar comfort food. Likes burgers, pasta, pizza, chicken nuggets, and simple flavours.",
+    tone: PADDY_JEEVES_TONE,
     history: [],
   },
   rufus: {
@@ -59,7 +62,15 @@ const DEFAULT_PROFILES = {
 function getProfiles() {
   try {
     const stored = JSON.parse(localStorage.getItem("profiles"));
-    if (stored && stored.jerry) return stored;
+    if (stored && stored.jerry) {
+      // One-time migration: give Paddy's existing profile the formal Jeeves voice
+      if (stored.paddy && !stored.paddy.tone && !localStorage.getItem("migratedPaddyJeeves")) {
+        stored.paddy.tone = PADDY_JEEVES_TONE;
+        localStorage.setItem("profiles", JSON.stringify(stored));
+      }
+      localStorage.setItem("migratedPaddyJeeves", "1");
+      return stored;
+    }
   } catch {}
   // Seed defaults
   localStorage.setItem("profiles", JSON.stringify(DEFAULT_PROFILES));
